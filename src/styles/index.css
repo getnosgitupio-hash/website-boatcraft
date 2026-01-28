@@ -1,0 +1,99 @@
+@import "react-toastify/dist/ReactToastify.css";
+@import 'react-modal-video/css/modal-video.css';
+@import "swiper/css/bundle";
+
+@import "/assets/css/animate.min.css";
+@import "/assets/css/bootstrap.min.css";
+@import "/assets/css/default.css";
+@import "/assets/css/flatpicker.css";
+@import "/assets/css/fontawesome-all.min.css";
+
+.menu-btn {
+  all: unset;              /* removes button default styles */
+  cursor: pointer;
+  display: inline-block;
+  font: inherit;
+  color: inherit;
+}
+
+.menu-btn:hover {
+  color: inherit;
+}
+
+
+/* 🔥 FORCE SWIPER SLIDES TO SAME HEIGHT */
+.mySwiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+/* 🔥 CARD FULL HEIGHT FLEX */
+.tg-listing-card-item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* 🔥 IMAGE SAME HEIGHT */
+.tg-listing-card-thumb {
+  height: 220px;
+  overflow: hidden;
+}
+
+.tg-listing-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 🔥 CONTENT FLEX GROW */
+.tg-listing-card-content {
+  flex-grow: 1;
+  padding: 15px;
+}
+
+/* TEXT CONSISTENCY */
+.tg-listing-extra {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+/* 🔥 PRICE ALWAYS BOTTOM */
+.tg-listing-card-price {
+  margin-top: auto;
+  padding: 14px;
+  border-top: 1px solid #eee;
+}
+
+/* PRICE BOX SAME HEIGHT FEEL */
+.tg-listing-card-price-wrap {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+/* COMBO PRICE ALIGN */
+.tg-listing-card-price-wrap small {
+  line-height: 1.3;
+}
+
+/* 🔥 RESPONSIVE IMAGE HEIGHT */
+@media (max-width: 768px) {
+  .tg-listing-card-thumb {
+    height: 180px;
+  }
+}
+
+.tg-listing-card-price-wrap.price-bg {
+    background-image: url(/public/assets/img/listing/angle-4.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 0px 0px 0px 12px;
+    width: 238px !important;
+    height: 70px;
+}

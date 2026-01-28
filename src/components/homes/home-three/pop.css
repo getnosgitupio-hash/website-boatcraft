@@ -1,0 +1,139 @@
+/* Main Overlay */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; 
+  overflow: hidden;
+}
+
+/* Waves & boat - BEHIND popup */
+.waves-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;            /* 👈 FIXED: Always bottom */
+  height: 45vh;         /* 👈 Increased so boat becomes visible */
+  pointer-events: none;
+  z-index: 1;           /* Behind popup */
+  overflow: hidden;     /* Stop SVG overflow cutting boat */
+}
+
+/* Waves */
+.wave {
+  position: absolute;
+  width: 220%;
+  bottom: 0;
+}
+
+.wave path { 
+  fill: rgba(0,150,255,0.25); 
+}
+
+.wave1 { animation: w1 6s linear infinite; }
+.wave2 { animation: w2 10s linear infinite; opacity: .6; }
+
+@keyframes w1 {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes w2 {
+  0% { transform: translateX(-20%); }
+  100% { transform: translateX(0%); }
+}
+
+/* Boat */
+/* Boat animation - Bigger + moving left to right */
+.boat {
+  width: 220px;               /* 👈 Bigger size */
+  position: absolute;
+  bottom: 18vh;               /* 👈 Height above waves */
+  left: -200px;               /* 👈 Start from LEFT outside screen */
+  animation: boatSail 12s linear infinite;
+  z-index: 3;                 /* Above waves */
+}
+
+/* Sailing animation */
+@keyframes boatSail {
+  0% {
+    transform: translateY(0) rotate(-1deg);
+    left: -200px;             /* Start OUTSIDE screen left */
+  }
+  25% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-1deg);
+    left: calc(100% + 200px); /* Exit OUTSIDE screen right */
+  }
+}
+
+
+/* Popup box */
+.popup-box {
+  width: 90%;
+  max-width: 650px;
+  background: #fff;
+  padding: 35px 25px;
+  border-radius: 16px;
+  position: relative;
+  z-index: 10;          /* 👈 popup ABOVE waves & boat */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Close button */
+.popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font-size: 26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  border:none;
+}
+
+/* Inputs */
+.popup-box input,
+.popup-box select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.phone-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* CTA Button */
+.cta-button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  background: #1b15cd;
+  color: #fff;
+  font-size: 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
